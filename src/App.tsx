@@ -1,6 +1,8 @@
 import { useEffect } from "react";
+import Topbar from "./components/Topbar";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
+import Marquee from "./components/Marquee";
 import Benefits from "./components/Benefits";
 import FormatPotential from "./components/FormatPotential";
 import HowItWorks from "./components/HowItWorks";
@@ -24,9 +26,11 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-ink-950 text-bone-100">
+      <Topbar />
       <Header />
       <main>
         <Hero />
+        <Marquee />
         <Benefits />
         <FormatPotential />
         <HowItWorks />

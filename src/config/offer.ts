@@ -4,12 +4,12 @@
 // =============================================================================
 
 export const brand = {
-  name: "Motionverse",
-  product: "Acervo Motionverse",
-  tagline: "Vídeos animados prontos para postar",
-  supportEmail: "suporte@motionverse.com.br",
+  name: "Stickman IA",
+  product: "Acervo Stickman",
+  tagline: "Vídeos stickman prontos para postar",
+  supportEmail: "suporte@stickman.ia.br",
   supportUrl: "https://wa.me/5500000000000",
-  logoLetter: "M",
+  logoLetter: "S",
 };
 
 // Mídia real do hero (mockup de smartphone) e da demonstração — arquivos em public/media.
@@ -38,6 +38,7 @@ export type Plan = {
   priceCents: string;
   installment?: string;
   features: string[];
+  offFeatures?: string[];
   checkoutUrl: string;
   highlighted?: boolean;
   ctaLabel: string;
@@ -46,68 +47,62 @@ export type Plan = {
 export const plans: Plan[] = [
   {
     id: "basico",
-    name: "BÁSICO",
-    description: "Para testar o formato antes de ir com tudo",
-    videoCount: "300 vídeos",
-    price: "17",
-    priceCents: "90",
+    name: "Básico",
+    description: "Para testar o formato",
+    videoCount: "200 vídeos",
+    price: "14",
+    priceCents: "70",
     features: [
-      "300 vídeos animados prontos para baixar",
-      "Formato vertical 9:16, com narração e legendas",
-      "Prontos para TikTok, Reels e Shorts",
-      "Organização por categoria",
-      "Acesso imediato após a compra",
+      "200 vídeos stickman prontos para baixar",
+      "Formato vertical com narração e legendas",
+      "Pronto para TikTok, Reels e Shorts",
     ],
-    // ⚠️ Link de checkout ainda não configurado — troque pela URL real.
-    checkoutUrl: "https://checkout.exemplo.com/basico",
+    offFeatures: ["Acervo completo de +5.000 vídeos", "Bônus: curso para criar do zero com IA"],
+    checkoutUrl: "https://pay.cakto.com.br/dg9q9ei_1288945",
     ctaLabel: "Quero o Básico",
   },
   {
     id: "completo",
     badge: "MAIS ESCOLHIDO",
-    name: "COMPLETO",
-    description: "Conteúdo de sobra pra postar todos os dias do ano",
-    videoCount: "+6.000 vídeos",
-    priceFrom: "147,00",
-    price: "37",
-    priceCents: "90",
-    installment: "Pagamento único · 20x mais vídeos que o Básico",
+    name: "Acervo Stickman + Bônus",
+    description: "Conteúdo para postar todos os dias.",
+    videoCount: "+5.000 vídeos",
+    priceFrom: "127,90",
+    price: "27",
+    priceCents: "70",
+    installment: "Pagamento único · 25x mais vídeos que o Básico",
     features: [
-      "+6.000 vídeos animados prontos para baixar",
-      "Organizados por categoria e por série completa",
-      "Formato vertical 9:16, com narração e legendas",
-      "Prontos para TikTok, Reels e Shorts",
-      "Bônus: curso completo de criação com IA",
-      "Bônus: pacote de legendas e CTAs prontos",
-      "Atualizações mensais do acervo",
+      "+5.000 vídeos stickman prontos para baixar",
+      "Organizados por tema e séries em várias partes",
+      "Formato vertical com narração e legendas",
+      "Pronto para TikTok, Reels e Shorts",
+      "Bônus: curso para criar seus vídeos do zero com IA",
     ],
-    // ⚠️ Link de checkout ainda não configurado — troque pela URL real.
-    checkoutUrl: "https://checkout.exemplo.com/completo",
+    checkoutUrl: "https://pay.cakto.com.br/3dhcgcm",
     ctaLabel: "Quero o Completo",
     highlighted: true,
   },
 ];
 
+// Oferecido no modal quando o visitante clica no plano Básico — preço e checkout próprios,
+// diferentes do plano Completo "cheio".
 export const upsell = {
-  // Oferecido no modal quando o visitante clica no plano Básico.
-  headline: "Antes de continuar: por só mais um pouco, leve tudo.",
-  priceDiff: "20",
-  priceDiffCents: "00",
-  bullets: [
-    "De 300 para +6.000 vídeos no acervo",
-    "Desbloqueia todas as categorias e séries completas",
-    "Curso de criação com IA incluso de bônus",
-    "Pacote de legendas e CTAs prontos incluso",
-  ],
-  acceptLabel: "Sim, quero o Completo",
-  declineLabel: "Não, continuar só com o Básico",
+  headline: "Leve o Completo por só R$ 5 a mais",
+  sub: "Leve +5.000 vídeos e o bônus. Só agora.",
+  priceFrom: "27,70",
+  price: "19",
+  priceCents: "70",
+  bullets: ["+5.000 vídeos em vez de 200", "Organizados por tema e séries", "Bônus: curso para criar do zero com IA"],
+  checkoutUrl: "https://pay.cakto.com.br/76uosbp",
+  acceptLabel: "Quero o Completo por R$ 19,70",
+  declineLabel: "Não, quero só o Básico de 200 vídeos",
 };
 
 export const guarantee = {
   days: 7,
+  ringText: "GARANTIA INCONDICIONAL • RISCO ZERO • 7 DIAS • ",
   title: "Teste por 7 dias. O risco é todo nosso.",
-  description:
-    "Não gostou por qualquer motivo? Peça o reembolso em até 7 dias e devolvemos 100% do valor, sem perguntas.",
+  description: "Não gostou? Peça o reembolso em até 7 dias e receba 100% de volta, sem perguntas.",
 };
 
 export const heroStats = [
@@ -118,54 +113,57 @@ export const heroStats = [
 
 export const benefits = [
   {
-    icon: "clock",
-    title: "Economize dezenas de horas",
-    description:
-      "Nada de roteirizar, animar ou editar. Baixe o vídeo pronto e publique em minutos.",
+    icon: "shuffle",
+    title: "Retenção até o último segundo",
+    description: "Séries com gancho que fazem o público voltar e seguir.",
   },
   {
-    icon: "layers",
-    title: "Conteúdo para meses de postagem",
-    description:
-      "Milhares de vídeos organizados por tema — material de sobra para nunca ficar sem postar.",
+    icon: "sparkle",
+    title: "Conteúdo para meses",
+    description: "+5.000 vídeos: material de sobra para postar todo dia.",
   },
   {
     icon: "eye-off",
-    title: "Sem aparecer, sem gravar nada",
-    description:
-      "Perfil 100% anônimo. Ideal pra quem não quer (ou não pode) mostrar o rosto.",
+    title: "Sem aparecer, sem câmera",
+    description: "Perfil anônimo, ideal para quem não quer gravar.",
   },
-  {
-    icon: "shuffle",
-    title: "Variedade para todo tipo de público",
-    description:
-      "Terror, drama, curiosidades, sobrevivência e muito mais — teste formatos até achar o seu.",
-  },
+];
+
+// Categorias do marquee/ticker entre o hero e os benefícios.
+export const marqueeThemes = [
+  "Apocalipse zumbi",
+  "Sobrevivência na ilha",
+  "Terror",
+  "Mistério",
+  "Drama",
+  "Vingança",
+  "Viagem no tempo",
+  "Último dia na Terra",
 ];
 
 export const howItWorks = [
   {
     step: "01",
-    title: "Garanta seu acesso",
+    title: "Receba o acesso na hora",
     description: "O login chega no seu e-mail assim que o pagamento é aprovado.",
     tags: ["Acesso imediato", "Pix, cartão ou boleto"],
   },
   {
     step: "02",
-    title: "Escolha o conteúdo",
-    description: "Navegue pelo acervo organizado por categoria, série e episódio.",
+    title: "Escolha o tema",
+    description: "Tudo organizado por categoria e por série.",
     tags: ["Organizado por tema", "Séries completas"],
   },
   {
     step: "03",
-    title: "Baixe e personalize (se quiser)",
-    description: "Formato vertical, pronto para baixar no celular ou no computador.",
-    tags: ["Formato 9:16", "Narração em PT-BR"],
+    title: "Baixe no celular ou no computador",
+    description: "Formato vertical, com narração e legendas.",
+    tags: ["Formato 9:16", "Narração PT-BR"],
   },
   {
     step: "04",
-    title: "Publique nas redes",
-    description: "Poste com constância e deixe o gancho da história trazer o público de volta.",
+    title: "Poste e veja o perfil crescer",
+    description: "Poste com constância e deixe o gancho trazer o público de volta.",
     tags: ["TikTok", "Reels", "Shorts"],
   },
 ];
@@ -173,51 +171,39 @@ export const howItWorks = [
 export const catalog = [
   {
     id: "apocalipse",
-    title: "Apocalipse & sobrevivência",
-    description: "O fim do mundo, contado episódio por episódio.",
-    hue: "from-orange-500/30 to-red-900/40",
+    title: "Apocalipse zumbi",
+    description: "O tema que mais prende.",
+    icon: "skull",
+  },
+  {
+    id: "sobrevivencia",
+    title: "Sobrevivência",
+    description: "Ilhas, florestas e desastres.",
+    icon: "palm-tree",
   },
   {
     id: "terror",
     title: "Terror e mistério",
-    description: "Finais de arrepiar que prendem até o último segundo.",
-    hue: "from-violet-600/30 to-ink-900/60",
+    description: "Finais de arrepiar.",
+    icon: "ghost",
   },
   {
-    id: "folclore",
-    title: "Folclore brasileiro",
-    description: "Lendas e assombrações que todo brasileiro já ouviu falar.",
-    hue: "from-emerald-600/30 to-ink-900/60",
-  },
-  {
-    id: "curiosidades",
-    title: "Curiosidades",
-    description: "Fatos estranhos e reais que ninguém larga no meio.",
-    hue: "from-sky-500/30 to-ink-900/60",
-  },
-  {
-    id: "emocionantes",
-    title: "Histórias emocionantes",
-    description: "Drama puro — o tipo de vídeo que lota a caixa de comentários.",
-    hue: "from-rose-500/30 to-ink-900/60",
-  },
-  {
-    id: "viagem-no-tempo",
-    title: "Viagem no tempo",
-    description: "E se você pudesse voltar e mudar tudo?",
-    hue: "from-indigo-500/30 to-ink-900/60",
+    id: "drama",
+    title: "Drama e emoção",
+    description: "Histórias que geram comentários.",
+    icon: "heart",
   },
   {
     id: "series",
-    title: "Séries em episódios",
-    description: "Histórias divididas em partes — o gancho que traz o público de volta.",
-    hue: "from-amber-500/30 to-ink-900/60",
+    title: "Séries em várias partes",
+    description: "Partes prontas, na ordem certa.",
+    icon: "layers",
   },
   {
     id: "mais",
     title: "E muito mais",
-    description: "Vingança, mistério, suspense e novas categorias todo mês.",
-    hue: "from-fuchsia-500/30 to-ink-900/60",
+    description: "Vingança, viagem no tempo e mais.",
+    icon: "plus",
   },
 ];
 
@@ -225,7 +211,7 @@ export const catalog = [
 export const demoVideos = [
   {
     id: 1,
-    title: "O tempo está acabando",
+    title: "Dia 1 do apocalipse",
     category: "Apocalipse",
     src: "/media/demo-video.mp4",
     poster: "/media/poster.jpg",
@@ -237,87 +223,94 @@ export const demoVideos = [
   { id: 6, title: "Voltar não era a opção certa", category: "Viagem no tempo", src: "", poster: "" },
 ];
 
-// Prints reais de desempenho (YouTube Studio) e de vídeos publicados — substitua pelos seus
-// próprios assim que tiver; mantenha o aviso de que resultados variam.
+// Prints reais de desempenho (YouTube Studio) — substitua pelos seus próprios assim que tiver.
 export const formatProof = {
-  studioScreens: [
-    { src: "/media/metrics/youtube-28-dias.webp", label: "YouTube Studio · últimos 28 dias" },
-    { src: "/media/metrics/youtube-tempo-real.webp", label: "YouTube Studio · tempo real" },
+  wideScreen: { src: "/media/metrics/youtube-28-dias.webp", alt: "Painel do YouTube Studio mostrando 11,9 milhões de visualizações nos últimos 28 dias" },
+  tallScreen: { src: "/media/metrics/youtube-tempo-real.webp", alt: "Painel em tempo real do YouTube com 1,5 milhão de visualizações em 48 horas" },
+  stats: [
+    { value: 11.9, decimals: 1, suffix: "mi", label: "visualizações em 28 dias" },
+    { value: 1.5, decimals: 1, suffix: "mi", label: "visualizações em 48 horas" },
+    { value: 2.2, decimals: 1, suffix: "mil", prefix: "+", label: "inscritos novos no mês" },
   ],
-  posts: [
-    { image: "/media/metrics/capa-gato.webp", views: "1,6 milhão", context: "de views no Instagram, postado há 9 dias" },
-    { image: "/media/metrics/capa-mosquito.webp", views: "401.760", context: "views no YouTube, postado há 8 dias" },
-    { image: "/media/metrics/capa-piramides.webp", views: "331.549", context: "views no YouTube, postado há 8 dias" },
-    { image: "/media/metrics/capa-peixe.webp", views: "250.059", context: "views no YouTube, postado há 9 dias" },
-    { image: "/media/metrics/capa-cachorro.webp", views: "194.061", context: "views em 22h no YouTube, postado há 7 dias" },
+  // Carrossel de capas reais com as visualizações que cada vídeo teve.
+  polaroids: [
+    { image: "/media/metrics/capa-peixe.webp", views: "1,6 milhão", unit: "de views", onde: "no Instagram, postado há 9 dias", rotate: -2.2, tape: -4 },
+    { image: "/media/metrics/capa-mosquito.webp", views: "401.760", unit: "views", onde: "no YouTube, postado há 8 dias", rotate: 1.8, tape: 3 },
+    { image: "/media/metrics/capa-gato.webp", views: "331.549", unit: "views", onde: "no YouTube, postado há 8 dias", rotate: -1.2, tape: -2 },
+    { image: "/media/metrics/capa-piramides.webp", views: "250.059", unit: "views", onde: "no YouTube, postado há 9 dias", rotate: 2.4, tape: -5 },
+    { image: "/media/metrics/capa-cachorro.webp", views: "194.061", unit: "views em 22 horas", onde: "no YouTube, postado há 7 dias", rotate: -1.8, tape: 4 },
   ],
   disclaimer:
-    "Prints de um canal de curiosidades animadas do mesmo criador, não de vídeos do acervo Motionverse. Resultados variam de pessoa para pessoa e dependem da constância ao postar.",
+    "Prints de um canal de curiosidades animadas do mesmo criador, não de vídeos do acervo stickman. Resultados variam conforme constância e aplicação.",
 };
 
 export const bonus = {
-  title: "Aprenda a criar seus próprios vídeos com IA",
-  description: "Da ideia ao vídeo publicado, sem precisar saber desenhar ou editar.",
-  value: "197,00",
+  title: "Aprenda a criar seus vídeos do zero com IA.",
+  description: "Da ideia ao vídeo postado, sem saber desenhar.",
+  value: "97,00",
   modules: [
     "Ideia e roteiro com IA",
-    "Personagens e cenários animados",
+    "Personagens e cenários stickman",
     "Narração com voz de IA em português",
-    "Montagem e animação 2D",
-    "Ganchos e séries que prendem o público",
-    "Edição, postagem e crescimento do perfil",
+    "Animação 2D",
+    "Ganchos e séries que viciam",
+    "Edição, postagem e crescimento",
   ],
 };
 
-// Prova social — adicione prints e avaliações reais e autorizadas aqui.
-// O array abaixo é ilustrativo e está claramente identificado como exemplo na página.
+// Mural de comentários — ilustra o tipo de engajamento comum em séries com gancho.
+// Claramente identificado como exemplo ilustrativo na página (não são depoimentos reais).
 export const illustrativeComments = [
-  { name: "@ju.leitora", text: "PARTE 2 POR FAVOR 😭" },
-  { name: "@rafa_m", text: "não pode parar bem aí!!" },
-  { name: "@bia.lima", text: "segui só pra ver o final" },
-  { name: "@th.oliveira", text: "alguém mais esperando a parte 3?" },
-  { name: "@dudxx", text: "fiquei tenso de verdade kkkk" },
-  { name: "@mari.s", text: "ele vai voltar atrás né??" },
+  { user: "@ju.reads", letter: "J", color: "#7C5CFF", text: "PARTE 2 POR FAVOR 😭", likes: "18,2K" },
+  { user: "@rafa_m", letter: "R", color: "#0EA5E9", text: "não pode parar justo aí", likes: "9.410" },
+  { user: "@bia.lima", letter: "B", color: "#F59E0B", text: "segui só pra ver o final", likes: "7.022" },
+  { user: "@th.oliveira", letter: "T", color: "#10B981", text: "quem mais tá esperando a parte 3?", likes: "12,8K" },
+  { user: "@dudxx", letter: "D", color: "#EF4444", text: "fiquei nervoso de verdade kkkk", likes: "3.118" },
+  { user: "@mari.s", letter: "M", color: "#EC4899", text: "ele vai voltar pra buscar o cachorro né??", likes: "5.640" },
+  { user: "@leo.pz", letter: "L", color: "#6366F1", text: "assisti 3 vezes seguidas", likes: "2.901" },
+  { user: "@carol_", letter: "C", color: "#14B8A6", text: "essa série tá melhor que muito filme", likes: "6.377" },
+  { user: "@gui.rocha", letter: "G", color: "#F97316", text: "ativei o sininho, posta logo", likes: "4.210" },
+  { user: "@nanda", letter: "N", color: "#8B5CF6", text: "como alguém consegue criar isso??", likes: "8.954" },
 ];
 
 export const audienceFit = {
   goodFor: [
-    "Quer postar todos os dias sem passar horas produzindo",
+    "Quer postar todo dia sem passar horas produzindo",
     "Quer um perfil anônimo, sem mostrar o rosto",
-    "Está começando agora e quer conteúdo pronto pra já",
-    "Quer, no futuro, aprender a criar os próprios vídeos",
+    "Está começando e quer resultado rápido com conteúdo pronto",
+    "Quer, depois, aprender a criar seus próprios vídeos",
   ],
   notGoodFor: [
-    "Busca dinheiro fácil sem aplicar nada na prática",
-    "Não pretende postar com constância",
-    "Prefere pagar caro para produzir tudo do zero sozinho",
+    "Procura dinheiro fácil sem colocar nada em prática",
+    "Não vai postar com constância",
+    "Prefere pagar caro para produzir tudo sozinho",
   ],
 };
 
 export const faq = [
   {
     q: "Preciso editar os vídeos antes de postar?",
-    a: "Não. Os vídeos já vêm prontos, em formato vertical, com narração e legendas. É baixar e publicar.",
+    a: "Não. Os vídeos já vêm prontos, no formato vertical, com narração e legendas. É baixar e postar.",
   },
   {
     q: "Como os vídeos são organizados?",
-    a: "Por categoria e por série — apocalipse, terror, sobrevivência, drama e outras —, pra você achar rápido o conteúdo certo.",
+    a: "Por tema e por série — apocalipse, sobrevivência, terror, drama e mais —, para você encontrar rápido o que quer postar.",
   },
   {
-    q: "O que é o bônus de criação com IA?",
-    a: "Um curso que ensina a criar suas próprias histórias animadas do zero: roteiro, personagens, narração, animação e postagem. Ideal para quando você quiser ter conteúdo 100% autoral.",
+    q: "O que é o bônus?",
+    a: "Um curso completo que ensina a criar suas próprias histórias stickman do zero com IA: roteiro, personagens, narração, animação e postagem. Ideal para quando quiser ter conteúdo 100% autoral.",
   },
   {
     q: "Como recebo o acesso?",
-    a: "Assim que o pagamento é aprovado, você recebe por e-mail o login da área de membros. No Pix e no cartão, a liberação costuma ser imediata.",
+    a: "Assim que o pagamento é aprovado, você recebe por e-mail o login da área de membros. No Pix e no cartão, a liberação é imediata.",
   },
   {
-    q: "Funciona em qualquer celular ou computador?",
-    a: "Sim. É só acessar a área de membros pelo navegador e baixar os vídeos no formato que preferir.",
+    q: "É pagamento único ou mensalidade?",
+    a: `Pagamento único: R$ ${plans[0].price},${plans[0].priceCents} no Básico ou R$ ${plans[1].price},${plans[1].priceCents} no Completo. Sem assinatura e sem cobranças recorrentes.`,
   },
   {
-    q: "Quais as formas de pagamento?",
-    a: "Pix, cartão de crédito (com parcelamento no cartão) ou boleto, em pagamento único — sem mensalidade.",
+    q: "E se eu não gostar?",
+    a: `Você tem ${guarantee.days} dias de garantia. É só pedir o reembolso dentro do prazo e o valor é devolvido integralmente.`,
   },
   {
     q: "Preciso saber edição ou design?",
@@ -327,15 +320,11 @@ export const faq = [
     q: "Vocês garantem monetização ou resultado financeiro?",
     a: "Não. Não prometemos aprovação em programas de monetização nem resultado financeiro garantido — isso depende das regras de cada plataforma e da sua constância ao postar.",
   },
-  {
-    q: "E se eu não gostar?",
-    a: `Você tem ${guarantee.days} dias de garantia. É só pedir o reembolso dentro do prazo e o valor é devolvido integralmente.`,
-  },
 ];
 
 export const legal = {
   cnpjDisclaimer:
-    "Os resultados de audiência e engajamento variam de pessoa para pessoa e dependem da constância ao postar. Este site não é afiliado ao TikTok, Instagram, YouTube ou Meta.",
+    "Os resultados variam de pessoa para pessoa e dependem da aplicação do método. Este site não é afiliado ao TikTok, Instagram, YouTube ou Meta.",
   termsUrl: "/termos",
   privacyUrl: "/privacidade",
   year: new Date().getFullYear(),

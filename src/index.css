@@ -8,20 +8,20 @@
 
 html,
 body {
-  background: #07070a;
+  background: #0c0c0c;
+  overflow-x: hidden;
 }
 
 body {
   font-family: "Inter", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
 }
 
 h1,
 h2,
 h3,
 h4 {
-  font-family: "Sora", system-ui, sans-serif;
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
 }
 
 .container-px {
@@ -48,6 +48,151 @@ h4 {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* ---------- stickman walk-cycle (réplica do original) ---------- */
+.sk line,
+.sk circle {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.walk .l1,
+.walk .l2 {
+  animation: wleg 0.9s ease-in-out infinite;
+}
+.walk .l2,
+.walk .l2 .shin,
+.walk .a2 {
+  animation-delay: -0.45s;
+}
+.walk .shin {
+  animation: wshin 0.9s ease-in-out infinite;
+}
+.walk .a1,
+.walk .a2 {
+  animation: warm 0.9s ease-in-out infinite;
+}
+.walk .fore {
+  transform: rotate(-20deg);
+}
+.walk.st {
+  animation: bob 0.45s ease-in-out infinite alternate;
+}
+@keyframes wleg {
+  0%,
+  100% {
+    transform: rotate(-24deg);
+  }
+  50% {
+    transform: rotate(22deg);
+  }
+}
+@keyframes wshin {
+  0%,
+  100% {
+    transform: rotate(4deg);
+  }
+  25% {
+    transform: rotate(30deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}
+@keyframes warm {
+  0%,
+  100% {
+    transform: rotate(22deg);
+  }
+  50% {
+    transform: rotate(-22deg);
+  }
+}
+@keyframes bob {
+  to {
+    transform: translateY(-5px);
+  }
+}
+.stroller {
+  position: absolute;
+  bottom: 48px;
+  left: 0;
+  width: 60px;
+  height: 96px;
+  animation: stroll 26s linear infinite;
+}
+@keyframes stroll {
+  from {
+    transform: translateX(-80px);
+  }
+  to {
+    transform: translateX(calc(100vw + 80px));
+  }
+}
+.ring-rotate {
+  animation: ring-rotate 22s linear infinite;
+}
+@keyframes ring-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.conic-ring {
+  --ang: 0deg;
+  animation: spin-ang 6s linear infinite;
+}
+@property --ang {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes spin-ang {
+  to {
+    --ang: 360deg;
+  }
+}
+
+@keyframes shine {
+  0% {
+    transform: translateX(-120%);
+  }
+  40%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+.circled-path {
+  stroke-dasharray: 300;
+  stroke-dashoffset: 300;
+  animation: circ-draw 4.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.4s infinite;
+}
+@keyframes circ-draw {
+  0% {
+    stroke-dashoffset: 300;
+    opacity: 1;
+  }
+  25% {
+    stroke-dashoffset: 0;
+  }
+  80% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  95%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+.underline-path {
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+  animation: underline-draw 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.6s forwards;
+}
+@keyframes underline-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

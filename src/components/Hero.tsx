@@ -1,4 +1,4 @@
-import { CreditCard, ShieldCheck, Sparkles, Zap } from "lucide-react";
+import { CreditCard, ShieldCheck, Zap } from "lucide-react";
 import { motion } from "framer-motion";
 import { heroStats, plans } from "../config/offer";
 import CheckoutButton from "./CheckoutButton";
@@ -16,32 +16,27 @@ export default function Hero() {
 
       <div className="container-px relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-8">
         <div>
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="mb-5 inline-flex items-center gap-2 rounded-full border border-ember-500/30 bg-ember-500/10 px-3.5 py-1.5"
-          >
-            <Sparkles className="h-3.5 w-3.5 text-ember-400" />
-            <span className="text-xs font-semibold uppercase tracking-wide text-ember-400">
-              Oportunidade exclusiva
-            </span>
-          </motion.div>
-
           <motion.h1
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.08 }}
-            className="text-balance font-display text-4xl font-bold leading-[1.08] text-bone-100 sm:text-5xl lg:text-[3.1rem]"
+            className="text-balance font-display text-4xl font-bold leading-[1.08] tracking-tight text-bone-100 sm:text-5xl lg:text-[3.3rem]"
           >
-            Milhares de vídeos animados prontos pra{" "}
-            <span className="relative text-ember-400">
+            Mais de 5.000 vídeos stickman prontos para baixar, postar e{" "}
+            <span className="relative inline-block whitespace-nowrap text-ember-500">
               viralizar
               <svg
-                viewBox="0 0 200 10"
-                className="absolute -bottom-1 left-0 h-2.5 w-full text-ember-500/70"
+                viewBox="0 0 300 20"
+                className="pointer-events-none absolute -bottom-[0.16em] left-[-4%] h-[0.34em] w-[108%] overflow-visible"
                 preserveAspectRatio="none"
               >
-                <path d="M2 7 Q 100 -2 198 7" stroke="currentColor" strokeWidth="4" fill="none" strokeLinecap="round" />
+                <path
+                  d="M4 14C60 6 120 4 180 7s90 6 116 2"
+                  stroke="currentColor"
+                  strokeWidth="5"
+                  fill="none"
+                  strokeLinecap="round"
+                  className="underline-path"
+                />
               </svg>
             </span>
           </motion.h1>
@@ -50,12 +45,10 @@ export default function Hero() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.16 }}
-            className="mt-5 max-w-lg text-balance text-lg text-bone-300"
+            className="mt-6 max-w-lg text-balance text-xl text-bone-400"
           >
-            Histórias completas, com narração e legendas prontas.{" "}
-            <strong className="font-semibold text-bone-100">
-              Sem desenhar, sem editar e sem precisar aparecer.
-            </strong>
+            Histórias completas, com narração e legendas.{" "}
+            <strong className="font-semibold text-bone-100">Sem desenhar, editar ou aparecer.</strong>
           </motion.p>
 
           <motion.div

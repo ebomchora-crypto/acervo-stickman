@@ -1,20 +1,36 @@
-import { ShieldCheck } from "lucide-react";
 import { guarantee } from "../config/offer";
 import Reveal from "./Reveal";
 
 export default function Guarantee() {
   return (
-    <section className="border-y border-white/5 bg-ink-900 py-16 sm:py-20">
+    <section className="bg-ink-950 py-16 sm:py-20">
       <div className="container-px mx-auto max-w-3xl">
-        <Reveal className="flex flex-col items-center gap-6 text-center sm:flex-row sm:text-left">
-          <div className="flex h-24 w-24 shrink-0 flex-col items-center justify-center rounded-full border-2 border-signal-500/40 bg-signal-500/10">
-            <ShieldCheck className="h-7 w-7 text-signal-400" />
-            <span className="font-display text-lg font-extrabold text-signal-400">{guarantee.days}</span>
-            <span className="-mt-1 text-[9px] font-bold uppercase tracking-wide text-signal-400">dias</span>
-          </div>
-          <div>
-            <h2 className="font-display text-2xl font-bold text-bone-100">{guarantee.title}</h2>
-            <p className="mt-2 text-bone-300">{guarantee.description}</p>
+        <Reveal>
+          <div className="grid grid-cols-1 items-center gap-10 rounded-[32px] border border-ink-600 bg-ink-850 p-10 text-center sm:grid-cols-[auto_1fr] sm:p-14 sm:text-left">
+            <div className="relative mx-auto flex h-[170px] w-[170px] items-center justify-center">
+              <svg viewBox="0 0 170 170" aria-hidden="true" className="ring-rotate absolute inset-0">
+                <defs>
+                  <path id="guarantee-circ" d="M85 85m-70 0a70 70 0 1 1 140 0a70 70 0 1 1-140 0" />
+                </defs>
+                <text fill="#16A34A" fontFamily="Inter" fontSize="11.5" fontWeight={700}>
+                  <textPath href="#guarantee-circ" lengthAdjust="spacing" textLength={436}>
+                    {guarantee.ringText}
+                  </textPath>
+                </text>
+              </svg>
+              <div className="flex h-[104px] w-[104px] flex-col items-center justify-center rounded-full bg-signal-500 text-center text-white shadow-[0_14px_30px_-12px_rgba(22,163,74,0.6)]">
+                <b className="font-display text-[42px] font-extrabold leading-none tracking-tight">
+                  {guarantee.days}
+                </b>
+                <span className="text-[13px] font-semibold uppercase tracking-widest">dias</span>
+              </div>
+            </div>
+            <div>
+              <h2 className="text-balance font-display text-3xl font-bold leading-tight text-bone-100 sm:text-[2.2rem]">
+                {guarantee.title}
+              </h2>
+              <p className="mt-3.5 text-[17.5px] text-bone-400">{guarantee.description}</p>
+            </div>
           </div>
         </Reveal>
       </div>

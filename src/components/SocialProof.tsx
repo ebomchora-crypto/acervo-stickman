@@ -1,67 +1,70 @@
-import { Heart, ImagePlus } from "lucide-react";
+import { Heart } from "lucide-react";
 import { illustrativeComments } from "../config/offer";
 import Reveal from "./Reveal";
 
+type Comment = (typeof illustrativeComments)[number];
+
+function Bubble({ c }: { c: Comment }) {
+  return (
+    <div className="flex min-w-[260px] items-start gap-3 rounded-[18px] border border-ink-600 bg-ink-850 py-3.5 pl-3.5 pr-4.5">
+      <span
+        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white"
+        style={{ background: c.color }}
+      >
+        {c.letter}
+      </span>
+      <div>
+        <small className="block text-[12.5px] text-bone-400">{c.user}</small>
+        <p className="text-[15px] leading-snug text-bone-100">{c.text}</p>
+        <span className="mt-1.5 flex items-center gap-1 text-xs text-bone-400">
+          <Heart className="h-3 w-3" fill="currentColor" />
+          {c.likes}
+        </span>
+      </div>
+    </div>
+  );
+}
+
 export default function SocialProof() {
-  const loopedComments = [...illustrativeComments, ...illustrativeComments];
+  const row1 = illustrativeComments.slice(0, 5);
+  const row2 = illustrativeComments.slice(5);
+  const loop1 = [...row1, ...row1, ...row1, ...row1];
+  const loop2 = [...row2, ...row2, ...row2, ...row2];
 
   return (
     <section className="bg-ink-950 py-20 sm:py-28">
       <div className="container-px mx-auto max-w-6xl">
-        <Reveal>
-          <span className="text-xs font-semibold uppercase tracking-widest text-ember-400">
-            Prova social
+        <Reveal className="mx-auto max-w-xl text-center">
+          <span className="text-xs font-semibold uppercase tracking-widest text-ember-500">
+            O efeito “parte 2”
           </span>
-          <h2 className="mt-3 max-w-xl text-balance font-display text-3xl font-bold text-bone-100 sm:text-4xl">
-            Avaliações e prints reais de clientes.
+          <h2 className="mt-3 text-balance font-display text-3xl font-bold text-bone-100 sm:text-4xl">
+            Quando a história é boa, os comentários ficam assim.
           </h2>
-          <p className="mt-3 max-w-xl text-bone-300">
-            Este espaço é reservado para depoimentos verdadeiros e prints de resultados autorizados por
-            clientes. Assim que forem enviados, substitua o bloco abaixo.
-          </p>
-        </Reveal>
-
-        <Reveal delay={0.1}>
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-white/15 bg-ink-850/50 p-10 text-center">
-            <ImagePlus className="h-7 w-7 text-bone-400" />
-            <p className="max-w-sm text-sm text-bone-400">
-              Nenhuma avaliação real foi cadastrada ainda. Adicione prints e feedbacks autorizados de
-              clientes aqui.
-            </p>
-          </div>
-        </Reveal>
-
-        <Reveal delay={0.16} className="mt-10">
-          <p className="mb-4 text-center text-xs font-semibold uppercase tracking-widest text-bone-400">
-            Exemplo ilustrativo do tipo de reação que séries com gancho costumam gerar
-          </p>
-          <div className="group relative overflow-hidden">
-            <div className="animate-marquee flex w-max gap-3 group-hover:[animation-play-state:paused]">
-              {loopedComments.map((c, i) => (
-                <div
-                  key={`${c.name}-${i}`}
-                  className="flex w-64 shrink-0 items-start gap-3 rounded-xl border border-white/8 bg-ink-850 p-4"
-                >
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-ember-400 to-ember-700 text-xs font-bold text-ink-950">
-                    {c.name[1].toUpperCase()}
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-xs font-medium text-bone-400">{c.name}</p>
-                    <p className="text-sm text-bone-100">{c.text}</p>
-                  </div>
-                  <Heart className="ml-auto h-3.5 w-3.5 shrink-0 text-ember-500/70" fill="currentColor" />
-                </div>
-              ))}
-            </div>
-            <div className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-ink-950 to-transparent" />
-            <div className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-ink-950 to-transparent" />
-          </div>
-          <p className="mt-3 text-center text-[11px] text-bone-500">
-            Ilustração do tipo de comentário comum em séries com gancho — não são depoimentos reais sobre o
-            produto.
-          </p>
         </Reveal>
       </div>
+
+      <Reveal delay={0.1}>
+        <div className="group grid gap-4 [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
+          <div className="flex w-max animate-marquee gap-4 group-hover:[animation-play-state:paused]" style={{ animationDuration: "50s" }}>
+            {loop1.map((c, i) => (
+              <Bubble key={`r1-${i}`} c={c} />
+            ))}
+          </div>
+          <div
+            className="flex w-max animate-marquee gap-4 [animation-direction:reverse] group-hover:[animation-play-state:paused]"
+            style={{ animationDuration: "58s" }}
+          >
+            {loop2.map((c, i) => (
+              <Bubble key={`r2-${i}`} c={c} />
+            ))}
+          </div>
+        </div>
+      </Reveal>
+
+      <p className="container-px mx-auto mt-7 max-w-6xl text-center text-[13px] text-bone-400">
+        Exemplos ilustrativos do tipo de engajamento que séries com gancho costumam gerar.
+      </p>
     </section>
   );
 }

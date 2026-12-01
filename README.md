@@ -1,7 +1,10 @@
-# Motionverse — Página de vendas
+# Acervo Stickman — Página de vendas
 
-Landing page de alta conversão para um infoproduto de vídeos animados prontos para redes
-sociais. React + TypeScript + Vite + Tailwind CSS, pronta para deploy na Vercel.
+Landing page de alta conversão para o Acervo Stickman (vídeos animados stickman prontos para
+redes sociais). React + TypeScript + Vite + Tailwind CSS, pronta para deploy na Vercel.
+
+Os links de checkout (`plans` e `upsell` em `src/config/offer.ts`) já apontam para os links reais
+da Cakto. Troque-os se os valores ou produtos mudarem.
 
 ## Rodando localmente
 
@@ -31,10 +34,10 @@ Nenhum outro arquivo precisa ser tocado para atualizar textos, preços ou links.
 
 ### Conectando o checkout
 
-Troque `checkoutUrl` em cada plano (e em `upsell` via o plano `completo`) pela URL real do seu
-checkout (Kiwify, Cakto, Hotmart, etc). Enquanto o link apontar para `checkout.exemplo.com`, o
-botão mostra um aviso ao ser clicado em vez de navegar — isso é proposital, para não vender com
-link quebrado.
+`plans[].checkoutUrl` e `upsell.checkoutUrl` já estão configurados com os links reais da Cakto.
+Para trocar por outro checkout, edite esses campos — enquanto um link apontar para
+`checkout.exemplo.com`, o botão mostra um aviso ao ser clicado em vez de navegar (proposital, para
+não vender com link quebrado).
 
 Os parâmetros UTM (`utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`,
 `utm_id`, `fbclid`, `gclid`) são capturados automaticamente da URL de entrada e anexados a
