@@ -1,13 +1,17 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { Check, ShieldCheck } from "lucide-react";
 import { plans } from "../config/offer";
 import CheckoutButton from "./CheckoutButton";
 import Reveal from "./Reveal";
-import UpgradeModal from "./UpgradeModal";
 import { appendUtmsToUrl, trackCheckoutClick } from "../lib/tracking";
+
+// Carregado sob demanda: o modal só é necessário depois de um clique, então
+// mantê-lo fora do bundle inicial reduz o JS crítico da primeira pintura.
+const UpgradeModal = lazy(() => import("./UpgradeModal"));
 
 export default function Pricing() {
   const [modalOpen, setModalOpen] = useState(false);
+  const [modalTouched, setModalTouched] = useState(false);
   const basico = plans.find((p) => p.id === "basico")!;
 
   return (
@@ -74,6 +78,7 @@ export default function Pricing() {
                     onBeforeNavigate={
                       plan.id === basico.id
                         ? () => {
+                            setModalTouched(true);
                             setModalOpen(true);
                             return false;
                           }
@@ -94,15 +99,19 @@ export default function Pricing() {
         </div>
       </div>
 
-      <UpgradeModal
-        open={modalOpen}
-        onClose={() => setModalOpen(false)}
-        onKeepBasic={() => {
-          setModalOpen(false);
-          trackCheckoutClick(basico.id);
-          window.location.href = appendUtmsToUrl(basico.checkoutUrl);
-        }}
-      />
+      {modalTouched && (
+        <Suspense fallback={null}>
+          <UpgradeModal
+            open={modalOpen}
+            onClose={() => setModalOpen(false)}
+            onKeepBasic={() => {
+              setModalOpen(false);
+              trackCheckoutClick(basico.id);
+              window.location.href = appendUtmsToUrl(basico.checkoutUrl);
+            }}
+          />
+        </Suspense>
+      )}
     </section>
   );
 }

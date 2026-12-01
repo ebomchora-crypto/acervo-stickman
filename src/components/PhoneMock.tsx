@@ -1,5 +1,7 @@
-import { Heart, MessageCircle, Play, Send, Volume2 } from "lucide-react";
+import { useEffect, useRef } from "react";
+import { Heart, MessageCircle, Send, Volume2 } from "lucide-react";
 import { motion } from "framer-motion";
+import { heroMedia } from "../config/offer";
 
 const floatingComments = [
   { name: "@ju.leitora", text: "PARTE 2 POR FAVOR 😭", delay: 0.6, pos: "top-10 -right-4 sm:-right-10" },
@@ -8,6 +10,22 @@ const floatingComments = [
 ];
 
 export default function PhoneMock() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    // Adia o carregamento do vídeo para depois da primeira pintura, para não
+    // competir por banda com o conteúdo crítico (texto, CSS, fontes) e
+    // preservar o LCP. O poster estático garante que algo visível aparece de imediato.
+    const el = videoRef.current;
+    if (!el) return;
+    const start = () => {
+      el.preload = "auto";
+      el.play().catch(() => {});
+    };
+    const id = window.setTimeout(start, 350);
+    return () => window.clearTimeout(id);
+  }, []);
+
   return (
     <div className="relative mx-auto w-full max-w-[300px]">
       <motion.p
@@ -22,19 +40,18 @@ export default function PhoneMock() {
       <div className="relative aspect-[9/19.5] w-full overflow-hidden rounded-[2.2rem] border-[6px] border-ink-700 bg-ink-900 shadow-[0_30px_80px_-20px_rgba(255,90,31,0.25)]">
         <div className="absolute left-1/2 top-0 z-20 h-5 w-24 -translate-x-1/2 rounded-b-2xl bg-ink-950" />
 
-        <div className="absolute inset-0 bg-gradient-to-br from-ember-700/40 via-ink-900 to-ink-950" />
-        <div className="absolute inset-0 bg-noise opacity-30" />
-
-        <div className="absolute inset-0 flex items-center justify-center">
-          <motion.button
-            animate={{ scale: [1, 1.08, 1] }}
-            transition={{ repeat: Infinity, duration: 2.4 }}
-            aria-label="Reproduzir exemplo"
-            className="flex h-14 w-14 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm"
-          >
-            <Play className="h-6 w-6 translate-x-0.5" fill="currentColor" />
-          </motion.button>
-        </div>
+        <video
+          ref={videoRef}
+          src={heroMedia.videoSrc}
+          poster={heroMedia.poster}
+          muted
+          loop
+          playsInline
+          preload="none"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/30" />
+        <div className="absolute inset-0 bg-noise opacity-10" />
 
         <div className="absolute right-2.5 bottom-24 flex flex-col items-center gap-4 text-white">
           <div className="flex flex-col items-center gap-1">
@@ -57,7 +74,7 @@ export default function PhoneMock() {
             <span className="text-[12px] font-semibold">@seu.perfil</span>
           </div>
           <p className="text-[12px] leading-snug text-white/90">
-            Episódio 1: o início do fim #historia #serie #viral
+            O tempo está acabando… #historia #serie #viral
           </p>
           <div className="mt-2 flex items-center gap-1.5 text-[10px] text-white/70">
             <Volume2 className="h-3 w-3" />

@@ -12,6 +12,12 @@ export const brand = {
   logoLetter: "M",
 };
 
+// Mídia real do hero (mockup de smartphone) e da demonstração — arquivos em public/media.
+export const heroMedia = {
+  videoSrc: "/media/hero-loop.mp4",
+  poster: "/media/poster.jpg",
+};
+
 export const tracking = {
   // Cole o ID do Meta Pixel (Facebook Ads). Deixe vazio para desativar.
   metaPixelId: "",
@@ -215,15 +221,39 @@ export const catalog = [
   },
 ];
 
-// Vídeos de demonstração — troque `poster` e `src` pelos arquivos reais.
+// Vídeos de demonstração — troque `poster` e `src` pelos seus arquivos conforme forem ficando prontos.
 export const demoVideos = [
-  { id: 1, title: "Dia 1 do apocalipse", category: "Apocalipse", src: "", poster: "" },
+  {
+    id: 1,
+    title: "O tempo está acabando",
+    category: "Apocalipse",
+    src: "/media/demo-video.mp4",
+    poster: "/media/poster.jpg",
+  },
   { id: 2, title: "A ilha não te deixa sair", category: "Sobrevivência", src: "", poster: "" },
   { id: 3, title: "A casa no fim da rua", category: "Terror", src: "", poster: "" },
   { id: 4, title: "O curupira nunca esquece", category: "Folclore", src: "", poster: "" },
   { id: 5, title: "Ninguém acreditou nela", category: "Mistério", src: "", poster: "" },
   { id: 6, title: "Voltar não era a opção certa", category: "Viagem no tempo", src: "", poster: "" },
 ];
+
+// Prints reais de desempenho (YouTube Studio) e de vídeos publicados — substitua pelos seus
+// próprios assim que tiver; mantenha o aviso de que resultados variam.
+export const formatProof = {
+  studioScreens: [
+    { src: "/media/metrics/youtube-28-dias.webp", label: "YouTube Studio · últimos 28 dias" },
+    { src: "/media/metrics/youtube-tempo-real.webp", label: "YouTube Studio · tempo real" },
+  ],
+  posts: [
+    { image: "/media/metrics/capa-gato.webp", views: "1,6 milhão", context: "de views no Instagram, postado há 9 dias" },
+    { image: "/media/metrics/capa-mosquito.webp", views: "401.760", context: "views no YouTube, postado há 8 dias" },
+    { image: "/media/metrics/capa-piramides.webp", views: "331.549", context: "views no YouTube, postado há 8 dias" },
+    { image: "/media/metrics/capa-peixe.webp", views: "250.059", context: "views no YouTube, postado há 9 dias" },
+    { image: "/media/metrics/capa-cachorro.webp", views: "194.061", context: "views em 22h no YouTube, postado há 7 dias" },
+  ],
+  disclaimer:
+    "Prints de um canal de curiosidades animadas do mesmo criador, não de vídeos do acervo Motionverse. Resultados variam de pessoa para pessoa e dependem da constância ao postar.",
+};
 
 export const bonus = {
   title: "Aprenda a criar seus próprios vídeos com IA",
