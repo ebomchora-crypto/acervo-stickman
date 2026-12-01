@@ -13,9 +13,9 @@ export default function Benefits() {
             O ângulo
           </span>
           <h2 className="mt-3 max-w-xl text-balance font-display text-3xl font-bold text-bone-100 sm:text-4xl">
-            Histórias que prendem.
+            Qualquer nicho, o mesmo sistema.
             <br />
-            Prontas pra postar.
+            Sem precisar aparecer.
           </h2>
         </Reveal>
 

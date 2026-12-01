@@ -36,10 +36,10 @@ export default function SocialProof() {
       <div className="container-px mx-auto max-w-6xl">
         <Reveal className="mx-auto max-w-xl text-center">
           <span className="text-xs font-semibold uppercase tracking-widest text-ember-500">
-            O efeito “parte 2”
+            Quem já começou
           </span>
           <h2 className="mt-3 text-balance font-display text-3xl font-bold text-bone-100 sm:text-4xl">
-            Quando a história é boa, os comentários ficam assim.
+            É esse o tipo de reação de quem sai do zero com o sistema pronto.
           </h2>
         </Reveal>
       </div>
@@ -63,7 +63,8 @@ export default function SocialProof() {
       </Reveal>
 
       <p className="container-px mx-auto mt-7 max-w-6xl text-center text-[13px] text-bone-400">
-        Exemplos ilustrativos do tipo de engajamento que séries com gancho costumam gerar.
+        Exemplos ilustrativos do tipo de reação comum em quem começa com o sistema pronto — não são
+        depoimentos reais ainda cadastrados.
       </p>
     </section>
   );

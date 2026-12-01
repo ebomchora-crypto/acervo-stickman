@@ -1,10 +1,12 @@
-# Acervo Stickman — Página de vendas
+# Dark Channel OS — Página de vendas
 
-Landing page de alta conversão para o Acervo Stickman (vídeos animados stickman prontos para
-redes sociais). React + TypeScript + Vite + Tailwind CSS, pronta para deploy na Vercel.
+Landing page de alta conversão para o **Dark Channel OS**, sistema completo de canais anônimos
+com IA (50 nichos, ideias, roteiros, títulos, thumbnails, prompts, planilha, manual de
+monetização, guia de identidade visual e plano de execução de 30 dias). React + TypeScript +
+Vite + Tailwind CSS, pronta para deploy na Vercel.
 
-Os links de checkout (`plans` e `upsell` em `src/config/offer.ts`) já apontam para os links reais
-da Cakto. Troque-os se os valores ou produtos mudarem.
+⚠️ Os links de checkout (`plans` e `upsell` em `src/config/offer.ts`) ainda são **placeholder**
+(`checkout.exemplo.com`). Troque pelos links reais (Cakto, Kiwify, etc) antes de rodar tráfego.
 
 ## Rodando localmente
 
@@ -26,33 +28,35 @@ Tudo o que muda com frequência está centralizado em **`src/config/offer.ts`**:
 
 - `brand` — nome do produto, suporte, logotipo.
 - `plans` — os dois planos (Básico/Completo): preço, features, **`checkoutUrl`**.
-- `upsell` — textos e diferença de preço do pop-up de upgrade (modal ao clicar no Básico).
-- `guarantee`, `benefits`, `howItWorks`, `catalog`, `demoVideos`, `bonus`,
-  `illustrativeComments`, `audienceFit`, `faq`, `legal`.
+- `upsell` — textos, preço e **`checkoutUrl`** do pop-up de upgrade (modal ao clicar no Básico).
+- `catalog` — os 10 módulos do sistema (ícone, título, descrição).
+- `systemPreview` — os 4 formatos de entrega (Notion, PDF, Canva, Planilha).
+- `systemNumbers` — os números reais do que vem incluso (usados na contagem animada).
+- `niches` — amostra de nichos disponíveis (marquee + nuvem de nichos).
+- `guarantee`, `benefits`, `howItWorks`, `bonus`, `illustrativeComments`, `audienceFit`, `faq`,
+  `legal`.
 
 Nenhum outro arquivo precisa ser tocado para atualizar textos, preços ou links.
 
 ### Conectando o checkout
 
-`plans[].checkoutUrl` e `upsell.checkoutUrl` já estão configurados com os links reais da Cakto.
-Para trocar por outro checkout, edite esses campos — enquanto um link apontar para
-`checkout.exemplo.com`, o botão mostra um aviso ao ser clicado em vez de navegar (proposital, para
-não vender com link quebrado).
+Troque `checkoutUrl` em cada plano e em `upsell` pela URL real do seu checkout. Enquanto o link
+apontar para `checkout.exemplo.com`, o botão mostra um aviso ao ser clicado em vez de navegar —
+isso é proposital, para não vender com link quebrado.
 
 Os parâmetros UTM (`utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`,
 `utm_id`, `fbclid`, `gclid`) são capturados automaticamente da URL de entrada e anexados a
 qualquer link de checkout clicado, mesmo depois de navegação interna.
 
-### Vídeos de demonstração
+### Mural de reações ("Quem já começou")
 
-Em `demoVideos`, preencha `src` (URL do arquivo de vídeo 9:16) e `poster` (thumbnail) de cada
-item. Enquanto `src` estiver vazio, o card mostra um placeholder identificado.
+`illustrativeComments` é claramente identificado na página como exemplo ilustrativo — substitua
+pelos depoimentos reais e autorizados assim que tiver.
 
-### Métricas e prova social
+### Mockups de "Por dentro do sistema"
 
-As seções "Potencial do formato" e "Prova social" **não exibem nenhum número inventado**. Elas
-trazem placeholders claramente identificados — substitua pelos prints e depoimentos reais e
-autorizados assim que estiverem disponíveis.
+A seção `SystemPreview` usa representações ilustrativas (não screenshots reais) dos 4 formatos de
+entrega. Se quiser, troque por capturas de tela reais da sua área de membros/Notion.
 
 ## Rastreamento (Meta Pixel / UTMify)
 

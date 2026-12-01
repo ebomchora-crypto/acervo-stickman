@@ -19,11 +19,11 @@ export default function Hero() {
           <motion.h1
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-balance font-display text-4xl font-bold leading-[1.08] tracking-tight text-bone-100 sm:text-5xl lg:text-[3.3rem]"
+            className="text-balance font-display text-4xl font-bold leading-[1.1] tracking-tight text-bone-100 sm:text-5xl lg:text-[2.75rem]"
           >
-            Mais de 5.000 vídeos stickman prontos para baixar, postar e{" "}
+            Monte seu primeiro canal{" "}
             <span className="relative inline-block whitespace-nowrap text-ember-500">
-              viralizar
+              sem aparecer
               <svg
                 viewBox="0 0 300 20"
                 className="pointer-events-none absolute -bottom-[0.16em] left-[-4%] h-[0.34em] w-[108%] overflow-visible"
@@ -38,7 +38,9 @@ export default function Hero() {
                   className="underline-path"
                 />
               </svg>
-            </span>
+              ,
+            </span>{" "}
+            com acesso a um sistema completo de criação de conteúdo com inteligência artificial.
           </motion.h1>
 
           <motion.p
@@ -47,8 +49,8 @@ export default function Hero() {
             transition={{ delay: 0.16 }}
             className="mt-6 max-w-lg text-balance text-xl text-bone-400"
           >
-            Histórias completas, com narração e legendas.{" "}
-            <strong className="font-semibold text-bone-100">Sem desenhar, editar ou aparecer.</strong>
+            Escolha entre 50 nichos, use roteiros e prompts prontos.{" "}
+            <strong className="font-semibold text-bone-100">Sem gravar, sem câmera, sem travar.</strong>
           </motion.p>
 
           <motion.div
@@ -58,7 +60,7 @@ export default function Hero() {
             className="mt-8"
           >
             <CheckoutButton href={mainPlan.checkoutUrl} planId={mainPlan.id} className="w-full sm:w-auto">
-              Quero o acervo completo
+              Quero o sistema completo
             </CheckoutButton>
           </motion.div>
 

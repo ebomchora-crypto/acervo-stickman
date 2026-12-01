@@ -13,7 +13,7 @@ export default function FinalCta() {
             Sua vez
           </span>
           <h2 className="mt-3 text-balance font-display text-4xl font-bold leading-[1.1] text-white sm:text-[4.2rem]">
-            Seu perfil pode começar a postar <em className="not-italic text-ember-500">hoje</em>.
+            Seu canal anônimo pode começar <em className="not-italic text-ember-500">hoje</em>.
           </h2>
           <p className="mx-auto mt-4 max-w-sm text-lg text-white/60">
             A partir de R$ {plans[0].price},{plans[0].priceCents}, com {guarantee.days} dias de garantia.

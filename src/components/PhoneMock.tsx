@@ -4,9 +4,9 @@ import { motion } from "framer-motion";
 import { heroMedia } from "../config/offer";
 
 const floatingComments = [
-  { name: "@ju.leitora", text: "PARTE 2 POR FAVOR 😭", delay: 0.6, pos: "top-10 -right-4 sm:-right-10" },
-  { name: "@rafa_m", text: "não pode parar bem aí!!", delay: 1.1, pos: "top-[52%] -right-6 sm:-right-14" },
-  { name: "@bia.lima", text: "segui só pra ver o final", delay: 1.6, pos: "bottom-16 -left-4 sm:-left-12" },
+  { name: "@caio.cria", text: "nem sabia que esse nicho existia", delay: 0.6, pos: "top-10 -right-4 sm:-right-10" },
+  { name: "@ana_oliv", text: "o roteiro já veio pronto", delay: 1.1, pos: "top-[52%] -right-6 sm:-right-14" },
+  { name: "@rafa.dev", text: "rodei isso numa tarde só", delay: 1.6, pos: "top-[30%] -left-4 sm:-left-12" },
 ];
 
 export default function PhoneMock() {
@@ -34,7 +34,7 @@ export default function PhoneMock() {
         transition={{ delay: 0.3 }}
         className="absolute -top-10 left-1/2 hidden -translate-x-1/2 whitespace-nowrap font-display text-xs text-bone-300/70 sm:block"
       >
-        é esse tipo de vídeo que vem no acervo ↓
+        exemplo de canal anônimo feito com o sistema ↓
       </motion.p>
 
       <div className="relative aspect-[9/19.5] w-full overflow-hidden rounded-[2.2rem] border-[6px] border-ink-700 bg-ink-900 shadow-[0_30px_80px_-20px_rgba(255,90,31,0.25)]">
@@ -71,10 +71,10 @@ export default function PhoneMock() {
         <div className="absolute inset-x-3 bottom-4 text-white">
           <div className="mb-1.5 flex items-center gap-2">
             <div className="h-6 w-6 rounded-full bg-gradient-to-br from-ember-400 to-ember-700" />
-            <span className="text-[12px] font-semibold">@seu.perfil</span>
+            <span className="text-[12px] font-semibold">@seu.canal.anonimo</span>
           </div>
           <p className="text-[12px] leading-snug text-white/90">
-            O tempo está acabando… #historia #serie #viral
+            Exemplo criado com o sistema (nicho: terror)
           </p>
           <div className="mt-2 flex items-center gap-1.5 text-[10px] text-white/70">
             <Volume2 className="h-3 w-3" />

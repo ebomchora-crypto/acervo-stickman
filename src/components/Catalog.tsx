@@ -1,8 +1,30 @@
-import { Ghost, Heart, Layers, Palmtree, Plus, Skull } from "lucide-react";
+import {
+  CalendarCheck,
+  Compass,
+  FileText,
+  Image,
+  Lightbulb,
+  Palette,
+  Sparkles,
+  Table,
+  Type,
+  Wallet,
+} from "lucide-react";
 import { catalog } from "../config/offer";
 import Reveal from "./Reveal";
 
-const iconMap = { skull: Skull, "palm-tree": Palmtree, ghost: Ghost, heart: Heart, layers: Layers, plus: Plus };
+const iconMap = {
+  compass: Compass,
+  lightbulb: Lightbulb,
+  "file-text": FileText,
+  type: Type,
+  image: Image,
+  sparkles: Sparkles,
+  table: Table,
+  wallet: Wallet,
+  palette: Palette,
+  "calendar-check": CalendarCheck,
+};
 
 export default function Catalog() {
   return (
@@ -10,42 +32,36 @@ export default function Catalog() {
       <div className="container-px mx-auto max-w-6xl">
         <Reveal>
           <span className="text-xs font-semibold uppercase tracking-widest text-ember-500">
-            O que tem no acervo
+            O que tem no sistema
           </span>
           <h2 className="mt-3 max-w-xl text-balance font-display text-3xl font-bold text-bone-100 sm:text-4xl">
-            +5.000 vídeos, organizados por tema.
+            10 módulos, do nicho à publicação.
           </h2>
           <p className="mt-3 max-w-xl text-bone-400">
-            Ache rápido a história certa para o seu perfil.
+            Tudo o que você precisa pra montar e manter um canal anônimo, em qualquer nicho.
           </p>
         </Reveal>
 
-        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
           {catalog.map((c, i) => {
             const Icon = iconMap[c.icon as keyof typeof iconMap];
             return (
-              <Reveal key={c.id} delay={(i % 3) * 0.08}>
-                <article className="group relative overflow-hidden rounded-[22px] border border-ink-600 bg-ink-850 p-8 transition-all duration-500 hover:-translate-y-1.5 hover:shadow-card">
+              <Reveal key={c.id} delay={(i % 5) * 0.06}>
+                <article className="group relative h-full overflow-hidden rounded-[22px] border border-ink-600 bg-ink-850 p-6 transition-all duration-500 hover:-translate-y-1.5 hover:shadow-card">
                   <div className="relative z-10">
-                    <div className="mb-6 flex items-center justify-between">
-                      <span className="text-[12.5px] font-bold uppercase tracking-widest text-bone-400">
-                        Categoria
+                    <div className="mb-5 flex items-center justify-between">
+                      <span className="font-display text-xs font-bold text-bone-500">
+                        {String(i + 1).padStart(2, "0")}
                       </span>
-                      <div className="flex h-[52px] w-[52px] items-center justify-center rounded-2xl bg-ink-950 text-bone-100 transition-colors duration-500 group-hover:bg-ember-500 group-hover:text-white">
-                        <Icon className="h-[26px] w-[26px]" strokeWidth={1.8} />
+                      <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-ink-950 text-bone-100 transition-colors duration-500 group-hover:bg-ember-500 group-hover:text-white">
+                        <Icon className="h-5 w-5" strokeWidth={1.8} />
                       </div>
                     </div>
-                    <h3 className="font-display text-[22px] font-bold tracking-tight text-bone-100">
+                    <h3 className="font-display text-lg font-bold leading-tight tracking-tight text-bone-100">
                       {c.title}
                     </h3>
-                    <p className="mt-2.5 text-base text-bone-400">{c.description}</p>
+                    <p className="mt-2 text-sm text-bone-400">{c.description}</p>
                   </div>
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -bottom-[34px] -right-1.5 font-display text-[150px] font-extrabold leading-none tracking-tighter text-ink-950 transition-all duration-500 group-hover:-translate-y-2 group-hover:text-ember-500/15"
-                  >
-                    0{i + 1}
-                  </span>
                 </article>
               </Reveal>
             );

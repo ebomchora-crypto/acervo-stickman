@@ -4,15 +4,16 @@
 // =============================================================================
 
 export const brand = {
-  name: "Stickman IA",
-  product: "Acervo Stickman",
-  tagline: "Vídeos stickman prontos para postar",
-  supportEmail: "suporte@stickman.ia.br",
+  name: "Dark Channel OS",
+  product: "Dark Channel OS",
+  tagline: "Sistema completo de canais anônimos com IA",
+  supportEmail: "suporte@darkchannelos.com.br",
   supportUrl: "https://wa.me/5500000000000",
-  logoLetter: "S",
+  logoLetter: "D",
 };
 
-// Mídia real do hero (mockup de smartphone) e da demonstração — arquivos em public/media.
+// Mídia do hero (mockup de smartphone) — exemplo de canal anônimo criado com o sistema.
+// Troque pelo seu próprio exemplo quando tiver.
 export const heroMedia = {
   videoSrc: "/media/hero-loop.mp4",
   poster: "/media/poster.jpg",
@@ -32,7 +33,6 @@ export type Plan = {
   badge?: string;
   name: string;
   description: string;
-  videoCount: string;
   priceFrom?: string;
   price: string;
   priceCents: string;
@@ -48,38 +48,48 @@ export const plans: Plan[] = [
   {
     id: "basico",
     name: "Básico",
-    description: "Para testar o formato",
-    videoCount: "200 vídeos",
-    price: "14",
-    priceCents: "70",
+    description: "Para montar seu primeiro canal anônimo",
+    price: "17",
+    priceCents: "90",
     features: [
-      "200 vídeos stickman prontos para baixar",
-      "Formato vertical com narração e legendas",
-      "Pronto para TikTok, Reels e Shorts",
+      "50 nichos de canais anônimos",
+      "500 ideias de vídeos, divididas por nicho",
+      "300 títulos prontos para personalizar",
+      "100 prompts de produção de conteúdo com IA",
     ],
-    offFeatures: ["Acervo completo de +5.000 vídeos", "Bônus: curso para criar do zero com IA"],
-    checkoutUrl: "https://pay.cakto.com.br/dg9q9ei_1288945",
+    offFeatures: [
+      "100 modelos de roteiros",
+      "50 modelos de thumbnails editáveis",
+      "Manual de monetização + plano de execução de 30 dias",
+    ],
+    // ⚠️ Link de checkout ainda não configurado — troque pela URL real (Cakto, Kiwify, etc).
+    checkoutUrl: "https://checkout.exemplo.com/basico",
     ctaLabel: "Quero o Básico",
   },
   {
     id: "completo",
     badge: "MAIS ESCOLHIDO",
-    name: "Acervo Stickman + Bônus",
-    description: "Conteúdo para postar todos os dias.",
-    videoCount: "+5.000 vídeos",
-    priceFrom: "127,90",
-    price: "27",
-    priceCents: "70",
-    installment: "Pagamento único · 25x mais vídeos que o Básico",
+    name: "Dark Channel OS Completo",
+    description: "O sistema inteiro, do nicho à publicação.",
+    priceFrom: "97,00",
+    price: "37",
+    priceCents: "90",
+    installment: "Pagamento único · sistema completo, qualquer nicho",
     features: [
-      "+5.000 vídeos stickman prontos para baixar",
-      "Organizados por tema e séries em várias partes",
-      "Formato vertical com narração e legendas",
-      "Pronto para TikTok, Reels e Shorts",
-      "Bônus: curso para criar seus vídeos do zero com IA",
+      "50 nichos de canais anônimos",
+      "500 ideias de vídeos, divididas por nicho",
+      "100 modelos de roteiros",
+      "300 títulos prontos para personalizar",
+      "50 modelos de thumbnails editáveis (Canva)",
+      "100 prompts de produção de conteúdo com IA",
+      "Planilha de acompanhamento de visualizações",
+      "Manual de monetização",
+      "Guia de criação de identidade visual",
+      "Plano de execução de 30 dias",
     ],
-    checkoutUrl: "https://pay.cakto.com.br/3dhcgcm",
-    ctaLabel: "Quero o Completo",
+    // ⚠️ Link de checkout ainda não configurado — troque pela URL real (Cakto, Kiwify, etc).
+    checkoutUrl: "https://checkout.exemplo.com/completo",
+    ctaLabel: "Quero o Sistema Completo",
     highlighted: true,
   },
 ];
@@ -87,15 +97,20 @@ export const plans: Plan[] = [
 // Oferecido no modal quando o visitante clica no plano Básico — preço e checkout próprios,
 // diferentes do plano Completo "cheio".
 export const upsell = {
-  headline: "Leve o Completo por só R$ 5 a mais",
-  sub: "Leve +5.000 vídeos e o bônus. Só agora.",
-  priceFrom: "27,70",
-  price: "19",
-  priceCents: "70",
-  bullets: ["+5.000 vídeos em vez de 200", "Organizados por tema e séries", "Bônus: curso para criar do zero com IA"],
-  checkoutUrl: "https://pay.cakto.com.br/76uosbp",
-  acceptLabel: "Quero o Completo por R$ 19,70",
-  declineLabel: "Não, quero só o Básico de 200 vídeos",
+  headline: "Leve o sistema completo por só R$ 10 a mais",
+  sub: "Libere os 50 nichos, os roteiros, as thumbnails e os dois bônus. Só agora.",
+  priceFrom: "37,90",
+  price: "27",
+  priceCents: "90",
+  bullets: [
+    "Sistema completo com os 10 módulos",
+    "Roteiros, thumbnails e planilha inclusos",
+    "Bônus: manual de monetização + plano de 30 dias",
+  ],
+  // ⚠️ Link de checkout ainda não configurado — troque pela URL real (Cakto, Kiwify, etc).
+  checkoutUrl: "https://checkout.exemplo.com/upsell",
+  acceptLabel: "Quero o Completo por R$ 27,90",
+  declineLabel: "Não, quero só o Básico",
 };
 
 export const guarantee = {
@@ -114,191 +129,161 @@ export const heroStats = [
 export const benefits = [
   {
     icon: "shuffle",
-    title: "Retenção até o último segundo",
-    description: "Séries com gancho que fazem o público voltar e seguir.",
+    title: "Não fica preso a 1 nicho só",
+    description: "50 nichos prontos — terror, curiosidades, histórias, ficção e mais. Teste até achar o seu.",
   },
   {
     icon: "sparkle",
-    title: "Conteúdo para meses",
-    description: "+5.000 vídeos: material de sobra para postar todo dia.",
+    title: "Sistema completo, não ideias soltas",
+    description: "Do nicho ao roteiro, da thumbnail ao plano de 30 dias — tudo documentado e pronto pra usar.",
   },
   {
     icon: "eye-off",
-    title: "Sem aparecer, sem câmera",
-    description: "Perfil anônimo, ideal para quem não quer gravar.",
+    title: "100% anônimo",
+    description: "Monte um canal sem aparecer, sem câmera e sem precisar mostrar o rosto.",
   },
 ];
 
-// Categorias do marquee/ticker entre o hero e os benefícios.
-export const marqueeThemes = [
-  "Apocalipse zumbi",
-  "Sobrevivência na ilha",
+// Amostra de nichos disponíveis — usado no marquee/ticker e na nuvem de nichos.
+export const niches = [
   "Terror",
+  "Curiosidades",
+  "Histórias reais",
+  "Ficção científica",
   "Mistério",
-  "Drama",
-  "Vingança",
-  "Viagem no tempo",
-  "Último dia na Terra",
+  "Motivacional",
+  "Conspirações",
+  "Fatos históricos",
+  "Factos bizarros",
+  "Relatos sombrios",
+  "Teorias",
+  "Sobrevivência",
 ];
+export const marqueeThemes = niches;
 
 export const howItWorks = [
   {
     step: "01",
-    title: "Receba o acesso na hora",
+    title: "Garanta seu acesso",
     description: "O login chega no seu e-mail assim que o pagamento é aprovado.",
     tags: ["Acesso imediato", "Pix, cartão ou boleto"],
   },
   {
     step: "02",
-    title: "Escolha o tema",
-    description: "Tudo organizado por categoria e por série.",
-    tags: ["Organizado por tema", "Séries completas"],
+    title: "Escolha seu nicho",
+    description: "Entre 50 nichos prontos, escolha o que mais combina com você.",
+    tags: ["50 nichos", "Terror, curiosidades e mais"],
   },
   {
     step: "03",
-    title: "Baixe no celular ou no computador",
-    description: "Formato vertical, com narração e legendas.",
-    tags: ["Formato 9:16", "Narração PT-BR"],
+    title: "Use os templates prontos",
+    description: "Roteiros, títulos, thumbnails e prompts de IA — é só personalizar.",
+    tags: ["Notion", "Canva", "PDF"],
   },
   {
     step: "04",
-    title: "Poste e veja o perfil crescer",
-    description: "Poste com constância e deixe o gancho trazer o público de volta.",
-    tags: ["TikTok", "Reels", "Shorts"],
+    title: "Publique com o plano de 30 dias",
+    description: "Siga o passo a passo diário e acompanhe o crescimento na planilha.",
+    tags: ["TikTok", "Reels", "Shorts", "YouTube"],
   },
 ];
 
+// Os 10 módulos que compõem o sistema completo.
 export const catalog = [
-  {
-    id: "apocalipse",
-    title: "Apocalipse zumbi",
-    description: "O tema que mais prende.",
-    icon: "skull",
-  },
-  {
-    id: "sobrevivencia",
-    title: "Sobrevivência",
-    description: "Ilhas, florestas e desastres.",
-    icon: "palm-tree",
-  },
-  {
-    id: "terror",
-    title: "Terror e mistério",
-    description: "Finais de arrepiar.",
-    icon: "ghost",
-  },
-  {
-    id: "drama",
-    title: "Drama e emoção",
-    description: "Histórias que geram comentários.",
-    icon: "heart",
-  },
-  {
-    id: "series",
-    title: "Séries em várias partes",
-    description: "Partes prontas, na ordem certa.",
-    icon: "layers",
-  },
-  {
-    id: "mais",
-    title: "E muito mais",
-    description: "Vingança, viagem no tempo e mais.",
-    icon: "plus",
-  },
+  { id: "nichos", title: "50 nichos de canais anônimos", description: "Escolha entre terror, curiosidades, histórias e mais.", icon: "compass" },
+  { id: "ideias", title: "500 ideias de vídeos", description: "Divididas por nicho, prontas para gravar.", icon: "lightbulb" },
+  { id: "roteiros", title: "100 modelos de roteiros", description: "Estrutura pronta — é só encaixar sua ideia.", icon: "file-text" },
+  { id: "titulos", title: "300 títulos para personalizar", description: "Ganchos testados para prender a atenção.", icon: "type" },
+  { id: "thumbnails", title: "50 thumbnails editáveis", description: "Modelos prontos no Canva — troque e publique.", icon: "image" },
+  { id: "prompts", title: "100 prompts de produção com IA", description: "Para roteiro, narração, imagem e edição.", icon: "sparkles" },
+  { id: "planilha", title: "Planilha de acompanhamento", description: "Acompanhe visualizações e o crescimento do canal.", icon: "table" },
+  { id: "monetizacao", title: "Manual de monetização", description: "Como transformar visualizações em receita.", icon: "wallet" },
+  { id: "identidade", title: "Guia de identidade visual", description: "Nome, logo e estética do seu canal anônimo.", icon: "palette" },
+  { id: "plano30", title: "Plano de execução de 30 dias", description: "Passo a passo diário, do zero ao primeiro mês.", icon: "calendar-check" },
 ];
 
-// Vídeos de demonstração — troque `poster` e `src` pelos seus arquivos conforme forem ficando prontos.
-export const demoVideos = [
-  {
-    id: 1,
-    title: "Dia 1 do apocalipse",
-    category: "Apocalipse",
-    src: "/media/demo-video.mp4",
-    poster: "/media/poster.jpg",
-  },
-  { id: 2, title: "A ilha não te deixa sair", category: "Sobrevivência", src: "", poster: "" },
-  { id: 3, title: "A casa no fim da rua", category: "Terror", src: "", poster: "" },
-  { id: 4, title: "O curupira nunca esquece", category: "Folclore", src: "", poster: "" },
-  { id: 5, title: "Ninguém acreditou nela", category: "Mistério", src: "", poster: "" },
-  { id: 6, title: "Voltar não era a opção certa", category: "Viagem no tempo", src: "", poster: "" },
+// Formatos de entrega do sistema — usado na seção "Por dentro do sistema".
+export const systemPreview = [
+  { id: "notion", label: "Notion", title: "Painel de controle do canal", description: "Nichos, ideias e progresso organizados em um só lugar.", accent: "#8B5CF6" },
+  { id: "pdf", label: "PDF", title: "Modelos de roteiro", description: "Estrutura de gancho, desenvolvimento e final prontos.", accent: "#EF4444" },
+  { id: "canva", label: "Canva", title: "Thumbnails editáveis", description: "Templates prontos — troque o texto e a imagem.", accent: "#0EA5E9" },
+  { id: "planilha", label: "Planilha", title: "Acompanhamento de views", description: "Registre e visualize o crescimento do seu canal.", accent: "#22C55E" },
 ];
 
-// Prints reais de desempenho (YouTube Studio) — substitua pelos seus próprios assim que tiver.
-export const formatProof = {
-  wideScreen: { src: "/media/metrics/youtube-28-dias.webp", alt: "Painel do YouTube Studio mostrando 11,9 milhões de visualizações nos últimos 28 dias" },
-  tallScreen: { src: "/media/metrics/youtube-tempo-real.webp", alt: "Painel em tempo real do YouTube com 1,5 milhão de visualizações em 48 horas" },
+// Números reais do que vem no sistema (não são métricas de resultado — são a contagem de
+// itens entregues). A nuvem de nichos abaixo é apenas ilustrativa das categorias disponíveis.
+export const systemNumbers = {
   stats: [
-    { value: 11.9, decimals: 1, suffix: "mi", label: "visualizações em 28 dias" },
-    { value: 1.5, decimals: 1, suffix: "mi", label: "visualizações em 48 horas" },
-    { value: 2.2, decimals: 1, suffix: "mil", prefix: "+", label: "inscritos novos no mês" },
-  ],
-  // Carrossel de capas reais com as visualizações que cada vídeo teve.
-  polaroids: [
-    { image: "/media/metrics/capa-peixe.webp", views: "1,6 milhão", unit: "de views", onde: "no Instagram, postado há 9 dias", rotate: -2.2, tape: -4 },
-    { image: "/media/metrics/capa-mosquito.webp", views: "401.760", unit: "views", onde: "no YouTube, postado há 8 dias", rotate: 1.8, tape: 3 },
-    { image: "/media/metrics/capa-gato.webp", views: "331.549", unit: "views", onde: "no YouTube, postado há 8 dias", rotate: -1.2, tape: -2 },
-    { image: "/media/metrics/capa-piramides.webp", views: "250.059", unit: "views", onde: "no YouTube, postado há 9 dias", rotate: 2.4, tape: -5 },
-    { image: "/media/metrics/capa-cachorro.webp", views: "194.061", unit: "views em 22 horas", onde: "no YouTube, postado há 7 dias", rotate: -1.8, tape: 4 },
+    { value: 50, decimals: 0, suffix: "nichos", label: "prontos para escolher" },
+    { value: 500, decimals: 0, suffix: "ideias", label: "divididas por nicho" },
+    { value: 100, decimals: 0, suffix: "roteiros", label: "modelos prontos" },
+    { value: 300, decimals: 0, suffix: "títulos", label: "para personalizar" },
+    { value: 50, decimals: 0, suffix: "thumbnails", label: "editáveis no Canva" },
+    { value: 100, decimals: 0, suffix: "prompts", label: "de produção com IA" },
   ],
   disclaimer:
-    "Prints de um canal de curiosidades animadas do mesmo criador, não de vídeos do acervo stickman. Resultados variam conforme constância e aplicação.",
+    "Esses números são o conteúdo incluso no sistema — não são garantia de resultado, visualizações ou receita.",
 };
 
 export const bonus = {
-  title: "Aprenda a criar seus vídeos do zero com IA.",
-  description: "Da ideia ao vídeo postado, sem saber desenhar.",
-  value: "97,00",
+  title: "Identidade visual + Monetização, destravados.",
+  description: "Dois extras para sair do zero com o canal já com cara de profissional.",
+  value: "67,00",
   modules: [
-    "Ideia e roteiro com IA",
-    "Personagens e cenários stickman",
-    "Narração com voz de IA em português",
-    "Animação 2D",
-    "Ganchos e séries que viciam",
-    "Edição, postagem e crescimento",
+    "Nome, logo e estética do canal",
+    "Paleta de cores sugerida por nicho",
+    "Como estruturar a monetização",
+    "Parcerias e programas de afiliados",
+    "Quando (e como) migrar de nicho",
+    "Checklist de lançamento dos 30 dias",
   ],
 };
 
-// Mural de comentários — ilustra o tipo de engajamento comum em séries com gancho.
+// Mural de reações — ilustra o tipo de experiência comum em quem começa com um sistema pronto.
 // Claramente identificado como exemplo ilustrativo na página (não são depoimentos reais).
 export const illustrativeComments = [
-  { user: "@ju.reads", letter: "J", color: "#7C5CFF", text: "PARTE 2 POR FAVOR 😭", likes: "18,2K" },
-  { user: "@rafa_m", letter: "R", color: "#0EA5E9", text: "não pode parar justo aí", likes: "9.410" },
-  { user: "@bia.lima", letter: "B", color: "#F59E0B", text: "segui só pra ver o final", likes: "7.022" },
-  { user: "@th.oliveira", letter: "T", color: "#10B981", text: "quem mais tá esperando a parte 3?", likes: "12,8K" },
-  { user: "@dudxx", letter: "D", color: "#EF4444", text: "fiquei nervoso de verdade kkkk", likes: "3.118" },
-  { user: "@mari.s", letter: "M", color: "#EC4899", text: "ele vai voltar pra buscar o cachorro né??", likes: "5.640" },
-  { user: "@leo.pz", letter: "L", color: "#6366F1", text: "assisti 3 vezes seguidas", likes: "2.901" },
-  { user: "@carol_", letter: "C", color: "#14B8A6", text: "essa série tá melhor que muito filme", likes: "6.377" },
-  { user: "@gui.rocha", letter: "G", color: "#F97316", text: "ativei o sininho, posta logo", likes: "4.210" },
-  { user: "@nanda", letter: "N", color: "#8B5CF6", text: "como alguém consegue criar isso??", likes: "8.954" },
+  { user: "@caio.cria", letter: "C", color: "#7C5CFF", text: "finalmente saí do zero", likes: "182" },
+  { user: "@ana_oliv", letter: "A", color: "#0EA5E9", text: "nem sabia que esse nicho existia", likes: "94" },
+  { user: "@rafa.dev", letter: "R", color: "#F59E0B", text: "rodei o primeiro vídeo numa tarde", likes: "70" },
+  { user: "@theo_xp", letter: "T", color: "#10B981", text: "o roteiro já veio pronto, só gravei", likes: "128" },
+  { user: "@duda.ia", letter: "D", color: "#EF4444", text: "os prompts economizaram muito tempo", likes: "31" },
+  { user: "@mari.cria", letter: "M", color: "#EC4899", text: "troquei de nicho sem perder nada do sistema", likes: "56" },
+  { user: "@leo_anon", letter: "L", color: "#6366F1", text: "a thumbnail do Canva já resolveu", likes: "29" },
+  { user: "@carol_ok", letter: "C", color: "#14B8A6", text: "o plano de 30 dias é o que faltava", likes: "63" },
+  { user: "@guirocha", letter: "G", color: "#F97316", text: "nunca pensei em fazer canal sem aparecer", likes: "42" },
+  { user: "@nanda.sc", letter: "N", color: "#8B5CF6", text: "100 prompts dá pra meses de conteúdo", likes: "89" },
 ];
 
 export const audienceFit = {
   goodFor: [
-    "Quer postar todo dia sem passar horas produzindo",
-    "Quer um perfil anônimo, sem mostrar o rosto",
-    "Está começando e quer resultado rápido com conteúdo pronto",
-    "Quer, depois, aprender a criar seus próprios vídeos",
+    "Quer montar um canal anônimo, sem aparecer",
+    "Não quer ficar preso a um nicho só",
+    "Prefere um sistema pronto a aprender tudo do zero",
+    "Topa seguir um plano de 30 dias com constância",
   ],
   notGoodFor: [
-    "Procura dinheiro fácil sem colocar nada em prática",
-    "Não vai postar com constância",
-    "Prefere pagar caro para produzir tudo sozinho",
+    "Busca resultado da noite pro dia, sem aplicar nada",
+    "Não pretende testar nenhum nicho de verdade",
+    "Prefere pagar caro por uma mentoria individual",
   ],
 };
 
 export const faq = [
   {
-    q: "Preciso editar os vídeos antes de postar?",
-    a: "Não. Os vídeos já vêm prontos, no formato vertical, com narração e legendas. É baixar e postar.",
+    q: "Preciso saber usar Notion, Canva ou planilhas?",
+    a: "Não. Os arquivos já vêm prontos nesses formatos, com instruções simples. Dá para usar mesmo sem nenhuma experiência.",
   },
   {
-    q: "Como os vídeos são organizados?",
-    a: "Por tema e por série — apocalipse, sobrevivência, terror, drama e mais —, para você encontrar rápido o que quer postar.",
+    q: "Funciona para qualquer nicho?",
+    a: "Sim. São 50 nichos prontos — terror, curiosidades, histórias reais, ficção e muito mais. Você escolhe o que combinar com você.",
   },
   {
-    q: "O que é o bônus?",
-    a: "Um curso completo que ensina a criar suas próprias histórias stickman do zero com IA: roteiro, personagens, narração, animação e postagem. Ideal para quando quiser ter conteúdo 100% autoral.",
+    q: "O que vem dentro do sistema completo?",
+    a: "Os 50 nichos, 500 ideias de vídeo, 100 roteiros, 300 títulos, 50 thumbnails, 100 prompts de IA, planilha de acompanhamento, manual de monetização, guia de identidade visual e o plano de execução de 30 dias.",
+  },
+  {
+    q: "Preciso aparecer ou gravar com a minha voz?",
+    a: "Não. O sistema foi feito para canais 100% anônimos — sem câmera, sem aparecer e sem precisar usar a própria voz.",
   },
   {
     q: "Como recebo o acesso?",
@@ -313,18 +298,14 @@ export const faq = [
     a: `Você tem ${guarantee.days} dias de garantia. É só pedir o reembolso dentro do prazo e o valor é devolvido integralmente.`,
   },
   {
-    q: "Preciso saber edição ou design?",
-    a: "Não. O acervo já vem pronto para postar. O bônus de criação com IA é opcional, para quem quiser produzir conteúdo autoral depois.",
-  },
-  {
     q: "Vocês garantem monetização ou resultado financeiro?",
-    a: "Não. Não prometemos aprovação em programas de monetização nem resultado financeiro garantido — isso depende das regras de cada plataforma e da sua constância ao postar.",
+    a: "Não. Não prometemos aprovação em programas de monetização nem resultado financeiro garantido — isso depende das regras de cada plataforma e da sua constância ao aplicar o sistema.",
   },
 ];
 
 export const legal = {
   cnpjDisclaimer:
-    "Os resultados variam de pessoa para pessoa e dependem da aplicação do método. Este site não é afiliado ao TikTok, Instagram, YouTube ou Meta.",
+    "Os resultados variam de pessoa para pessoa e dependem da aplicação do método. Este site não é afiliado ao TikTok, Instagram, YouTube, Notion, Canva ou Meta.",
   termsUrl: "/termos",
   privacyUrl: "/privacidade",
   year: new Date().getFullYear(),

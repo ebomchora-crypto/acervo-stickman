@@ -7,7 +7,7 @@ import Benefits from "./components/Benefits";
 import FormatPotential from "./components/FormatPotential";
 import HowItWorks from "./components/HowItWorks";
 import Catalog from "./components/Catalog";
-import VideoGallery from "./components/VideoGallery";
+import SystemPreview from "./components/SystemPreview";
 import Bonus from "./components/Bonus";
 import SocialProof from "./components/SocialProof";
 import AudienceFit from "./components/AudienceFit";
@@ -35,7 +35,7 @@ export default function App() {
         <FormatPotential />
         <HowItWorks />
         <Catalog />
-        <VideoGallery />
+        <SystemPreview />
         <Bonus />
         <SocialProof />
         <AudienceFit />
