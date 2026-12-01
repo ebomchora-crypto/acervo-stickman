@@ -32,7 +32,7 @@ export default function SocialProof() {
   const loop2 = [...row2, ...row2, ...row2, ...row2];
 
   return (
-    <section className="bg-ink-950 py-20 sm:py-28">
+    <section className="bg-ink-950 py-14 sm:py-20">
       <div className="container-px mx-auto max-w-6xl">
         <Reveal className="mx-auto max-w-xl text-center">
           <span className="text-xs font-semibold uppercase tracking-widest text-ember-500">

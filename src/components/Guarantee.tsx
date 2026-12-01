@@ -3,7 +3,7 @@ import Reveal from "./Reveal";
 
 export default function Guarantee() {
   return (
-    <section className="bg-ink-950 py-16 sm:py-20">
+    <section className="bg-ink-950 py-12 sm:py-16">
       <div className="container-px mx-auto max-w-3xl">
         <Reveal>
           <div className="grid grid-cols-1 items-center gap-10 rounded-[32px] border border-ink-600 bg-ink-850 p-10 text-center sm:grid-cols-[auto_1fr] sm:p-14 sm:text-left">

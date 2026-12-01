@@ -18,7 +18,7 @@ export default function Pricing() {
   const completo = plans.find((p) => p.id === "completo")!;
 
   return (
-    <section id="planos" className="bg-ink-950 py-24 sm:py-32">
+    <section id="planos" className="bg-ink-950 py-16 sm:py-24">
       <div className="container-px mx-auto max-w-5xl">
         <Reveal className="mx-auto mb-12 max-w-xl text-center">
           <span className="text-xs font-semibold uppercase tracking-widest text-ember-500">
@@ -30,28 +30,28 @@ export default function Pricing() {
           <p className="mt-3 text-bone-400">Os dois com acesso imediato.</p>
         </Reveal>
 
-        <div className="grid grid-cols-1 items-center gap-7 sm:grid-cols-2">
+        <div className="grid grid-cols-1 items-center gap-5 sm:gap-7 sm:grid-cols-2">
           {/* -------- Básico -------- */}
           <Reveal>
             <div className="rounded-[32px] border border-ink-600 bg-ink-850 p-3.5">
-              <div className="rounded-[22px] bg-ink-950 p-7 pb-8">
+              <div className="rounded-[22px] bg-ink-950 p-5 pb-6 sm:p-7 sm:pb-8">
                 <span className="inline-block rounded-full border border-ink-600 bg-ink-850 px-3 py-1.5 text-[12.5px] font-bold uppercase tracking-widest text-bone-400">
                   {basico.name}
                 </span>
-                <h3 className="mt-4 font-display text-[26px] font-bold tracking-tight text-bone-100">
+                <h3 className="mt-3 font-display text-[22px] sm:mt-4 sm:text-[26px] font-bold tracking-tight text-bone-100">
                   {basico.description}
                 </h3>
               </div>
-              <div className="px-1.5 pb-1.5 pt-7 sm:px-3">
-                <ul className="space-y-3.5">
+              <div className="px-1.5 pb-1.5 pt-5 sm:px-3 sm:pt-7">
+                <ul className="space-y-2.5 sm:space-y-3.5">
                   {basico.features.map((f) => (
-                    <li key={f} className="flex items-center gap-3 text-base text-bone-200">
+                    <li key={f} className="flex items-center gap-3 text-sm text-bone-200 sm:text-base">
                       <Check className="h-5 w-5 shrink-0 text-ember-500" />
                       {f}
                     </li>
                   ))}
                   {basico.offFeatures?.map((f) => (
-                    <li key={f} className="flex items-center gap-3 text-base text-bone-500">
+                    <li key={f} className="flex items-center gap-3 text-sm text-bone-500 sm:text-base">
                       <X className="h-5 w-5 shrink-0 text-bone-500/70" />
                       {f}
                     </li>
@@ -110,7 +110,7 @@ export default function Pricing() {
                 {completo.badge}
               </span>
 
-              <div className="relative overflow-hidden rounded-[22px] bg-ink-700 p-7 pb-8 text-white">
+              <div className="relative overflow-hidden rounded-[22px] bg-ink-700 p-5 pb-6 sm:p-7 sm:pb-8 text-white">
                 <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-[12.5px] font-semibold">
                   <span className="h-1.5 w-1.5 rounded-full bg-ember-500" />
                   Completo · acesso imediato
@@ -130,10 +130,10 @@ export default function Pricing() {
                 </svg>
               </div>
 
-              <div className="px-1.5 pb-1.5 pt-7 sm:px-3">
-                <ul className="space-y-3.5">
+              <div className="px-1.5 pb-1.5 pt-5 sm:px-3 sm:pt-7">
+                <ul className="space-y-2.5 sm:space-y-3.5">
                   {completo.features.map((f) => (
-                    <li key={f} className="flex items-center gap-3 text-base text-bone-200">
+                    <li key={f} className="flex items-center gap-3 text-sm text-bone-200 sm:text-base">
                       <Check className="h-5 w-5 shrink-0 text-ember-500" />
                       {f}
                     </li>

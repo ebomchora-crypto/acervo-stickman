@@ -4,7 +4,7 @@ import Reveal from "./Reveal";
 
 export default function Bonus() {
   return (
-    <section id="bonus" className="border-y border-white/5 bg-ink-900 py-20 sm:py-28">
+    <section id="bonus" className="border-y border-white/5 bg-ink-900 py-14 sm:py-20">
       <div className="container-px mx-auto max-w-6xl">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <Reveal>

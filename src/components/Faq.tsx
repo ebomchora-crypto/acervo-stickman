@@ -31,7 +31,7 @@ function FaqItem({ q, a, defaultOpen }: { q: string; a: string; defaultOpen?: bo
 
 export default function Faq() {
   return (
-    <section id="duvidas" className="bg-ink-950 py-20 sm:py-28">
+    <section id="duvidas" className="bg-ink-950 py-14 sm:py-20">
       <div className="container-px mx-auto max-w-3xl">
         <Reveal>
           <span className="text-xs font-semibold uppercase tracking-widest text-ember-400">

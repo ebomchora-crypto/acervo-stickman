@@ -6,7 +6,7 @@ const iconMap = { notion: LayoutGrid, pdf: FileText, canva: Grid2x2, planilha: T
 
 export default function SystemPreview() {
   return (
-    <section className="bg-ink-950 py-20 sm:py-28">
+    <section className="bg-ink-950 py-14 sm:py-20">
       <div className="container-px mx-auto max-w-6xl">
         <Reveal>
           <span className="text-xs font-semibold uppercase tracking-widest text-ember-500">
@@ -20,7 +20,7 @@ export default function SystemPreview() {
           </p>
         </Reveal>
 
-        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-5 lg:grid-cols-4">
           {systemPreview.map((item, i) => {
             const Icon = iconMap[item.id as keyof typeof iconMap];
             return (
@@ -40,7 +40,7 @@ export default function SystemPreview() {
                       <i className="h-2 w-2 rounded-full bg-white/15" />
                     </span>
                   </div>
-                  <div className="aspect-[4/3] space-y-2 p-4">
+                  <div className="hidden aspect-[4/3] space-y-2 p-4 sm:block">
                     <div className="h-3 w-3/4 rounded bg-white/10" />
                     <div className="h-3 w-1/2 rounded bg-white/10" />
                     <div className="mt-3 grid grid-cols-3 gap-1.5">

@@ -4,7 +4,7 @@ import Reveal from "./Reveal";
 
 export default function AudienceFit() {
   return (
-    <section className="border-y border-white/5 bg-ink-900 py-20 sm:py-28">
+    <section className="border-y border-white/5 bg-ink-900 py-14 sm:py-20">
       <div className="container-px mx-auto max-w-6xl">
         <Reveal>
           <h2 className="max-w-xl text-balance font-display text-3xl font-bold text-bone-100 sm:text-4xl">

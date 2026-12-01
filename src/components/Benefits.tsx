@@ -6,7 +6,7 @@ const iconMap = { shuffle: Shuffle, sparkle: Sparkle, "eye-off": Eye };
 
 export default function Benefits() {
   return (
-    <section className="bg-ink-950 py-20 sm:py-28">
+    <section className="bg-ink-950 py-14 sm:py-20">
       <div className="container-px mx-auto max-w-6xl">
         <Reveal>
           <span className="text-xs font-semibold uppercase tracking-widest text-ember-500">
@@ -24,8 +24,8 @@ export default function Benefits() {
             const Icon = iconMap[b.icon as keyof typeof iconMap];
             return (
               <Reveal key={b.title} delay={i * 0.12}>
-                <div className="h-full rounded-[22px] border border-ink-600 bg-ink-850 p-8 transition-all duration-500 hover:-translate-y-1.5 hover:border-ink-500 hover:shadow-card">
-                  <div className="mb-6 flex h-[52px] w-[52px] items-center justify-center rounded-2xl bg-ember-500/15 text-ember-500">
+                <div className="h-full rounded-[22px] border border-ink-600 bg-ink-850 p-5 sm:p-8 transition-all duration-500 hover:-translate-y-1.5 hover:border-ink-500 hover:shadow-card">
+                  <div className="mb-4 flex h-11 w-11 sm:mb-6 sm:h-[52px] sm:w-[52px] items-center justify-center rounded-2xl bg-ember-500/15 text-ember-500">
                     <Icon className="h-[26px] w-[26px]" strokeWidth={1.8} />
                   </div>
                   <h3 className="font-display text-[22px] font-bold tracking-tight text-bone-100">
