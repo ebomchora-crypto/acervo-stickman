@@ -21,7 +21,7 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             className="text-balance font-display text-4xl font-bold leading-[1.1] tracking-tight text-bone-100 sm:text-5xl lg:text-[2.75rem]"
           >
-            Monte seu primeiro canal{" "}
+            Crie seu canal Dark com IA,{" "}
             <span className="relative inline-block whitespace-nowrap text-ember-500">
               sem aparecer
               <svg
@@ -39,8 +39,7 @@ export default function Hero() {
                 />
               </svg>
               ,
-            </span>{" "}
-            com acesso a um sistema completo de criação de conteúdo com inteligência artificial.
+            </span>
           </motion.h1>
 
           <motion.p
@@ -49,8 +48,8 @@ export default function Hero() {
             transition={{ delay: 0.16 }}
             className="mt-6 max-w-lg text-balance text-xl text-bone-400"
           >
-            Escolha entre 50 nichos, use roteiros e prompts prontos.{" "}
-            <strong className="font-semibold text-bone-100">Sem gravar, sem câmera, sem travar.</strong>
+            Tenha acesso a um sistema completo com roteiros, ideias de vídeos, prompts, nichos e
+            estratégias para criar seu conteúdo utilizando inteligência artificial.
           </motion.p>
 
           <motion.div
